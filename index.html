@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Europäische Integration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a365d;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        /* 模块1: 动机卡片 */
+        .motive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .motive-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .motive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .motive-card h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .motive-card p {
+            color: #4a5568;
+        }
+
+        /* 模块2: 机构卡片 */
+        .organ-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .organ-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .organ-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .organ-card h3 {
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .organ-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* 模块3: 竖版时间轴 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .timeline-content {
+            position: relative;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: calc(50% - 2rem);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-date {
+            color: #1a365d;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .timeline-title {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 1.5rem;
+            width: 16px;
+            height: 16px;
+            background: #1a365d;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        /* 模块4: 横向时间轴 */
+        .horizontal-timeline-wrapper {
+            overflow-x: auto;
+            padding: 2rem 0;
+        }
+
+        .horizontal-timeline {
+            position: relative;
+            min-width: 1200px;
+            height: 100px;
+        }
+
+        .h-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            transform: translateY(-50%);
+        }
+
+        .h-node {
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #1a365d;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .h-node:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 0 0 8px rgba(26, 54, 93, 0.1);
+            background: #2c5282;
+        }
+
+        .h-node-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .h-node-label.top {
+            top: -40px;
+        }
+
+        .h-node-label.bottom {
+            top: 30px;
+        }
+
+        /* 模态窗口 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #1a365d;
+        }
+
+        .modal h2 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .modal ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal li {
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+        }
+
+        .modal img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 1rem 0;
+            object-fit: cover;
+        }
+
+        /* 参考资料区块样式 */
+        .sources-section {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .sources-title {
+            font-size: 1.2rem;
+            color: #334155;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .sources-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .sources-list li {
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .horizontal-timeline {
+                min-width: 1200px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .timeline::before {
+                left: 2rem;
+            }
+
+            .timeline-content {
+                width: calc(100% - 4rem);
+                margin-left: 4rem !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Europäische Integration</h1>
+        <p>Eine interaktive Übersicht der europäischen Integration</p>
+    </header>
+
+    <main>
+        <!-- 模块1: 5 Motive -->
+        <section class="section">
+            <h2 class="section-title">5 Motive der europäischen Integration nach dem Zweiten Weltkrieg</h2>
+            <div class="motive-grid">
+                <div class="motive-card">
+                    <h3>Neues Selbstverständnis</h3>
+                    <p>Abkehr vom Nationalismus, Aufbau eines demokratischen Europas</p>
+                </div>
+                <div class="motive-card">
+                    <h3>Sicherheit und Frieden</h3>
+                    <p>Verhütung künftiger Kriege, Abwehr externer Bedrohungen</p>
+                </div>
+                <div class="motive-card">
+                    <h3>Freiheit und Mobilität</h3>
+                    <p>Freier Verkehr von Personen, Waren, Kapital und Informationen</p>
+                </div>
+                <div class="motive-card">
+                    <h3>Wirtschaftlicher Wohlstand</h3>
+                    <p>Gemeinsamer Markt, wirtschaftliche Stabilität und Prosperität</p>
+                </div>
+                <div class="motive-card">
+                    <h3>Gemeinsame Macht</h3>
+                    <p>Ausgleich zu Supermächten, Wiederherstellung der internationalen Rolle Europas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块2: 5 Zentrale Organe -->
+        <section class="section">
+            <h2 class="section-title">5 Zentrale Organe der Europäischen Union</h2>
+            <p>Die Organe der Europäischen Union bilden ein System aus politischer Lenkung (Europäischer Rat), Gesetzgebung (Rat der EU), Ausführung (Europäische Kommission), demokratischer Kontrolle (Europäisches Parlament) und Rechtsprechung (Europäischer Gerichtshof).</p>
+            <div class="organ-grid">
+                <div class="organ-card" data-organ="rat">
+                    <h3>Rat der Europäischen Union</h3>
+                    <p>Wichtigstes Gesetzgebungsorgan, halbjährlicher rotierender Vorsitz</p>
+                </div>
+                <div class="organ-card" data-organ=" kommission">
+                    <h3>Europäische Kommission</h3>
+                    <p>Ausführendes Organ, Sitz in Brüssel</p>
+                </div>
+                <div class="organ-card" data-organ="europarat">
+                    <h3>Der Europäische Rat</h3>
+                    <p>Gipfel der Staats- und Regierungschefs, gibt die politische Richtung vor</p>
+                </div>
+                <div class="organ-card" data-organ="europarlament">
+                    <h3>Das Europäische Parlament</h3>
+                    <p>Direkt gewähltes Vertretungsorgan der EU-Bürger</p>
+                </div>
+                <div class="organ-card" data-organ="eugh">
+                    <h3>Der Europäische Gerichtshof</h3>
+                    <p>Rechtsprechungsorgan der EU</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块3: Erweiterungsrunden -->
+        <section class="section">
+            <h2 class="section-title">7 Erweiterungsrunden 1973–2013</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="1973">
+                        <div class="timeline-date">01.01.1973</div>
+                        <div class="timeline-title">Beitritte von Dänemark, Irland und Großbritannien</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="1981">
+                        <div class="timeline-date">01.01.1981</div>
+                        <div class="timeline-title">Beitritt von Griechenland</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="1986">
+                        <div class="timeline-date">01.01.1986</div>
+                        <div class="timeline-title">Beitritte von Portugal und Spanien</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="1995">
+                        <div class="timeline-date">01.01.1995</div>
+                        <div class="timeline-title">Beitritte von Österreich, Schweden und Finnland</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="2004">
+                        <div class="timeline-date">01.05.2004</div>
+                        <div class="timeline-title">Beitritte von Estland, Lettland, Litauen, Malta, Polen, Slowenien, Slowakei, Tschechische Republik, Ungarn, Zypern</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="2007">
+                        <div class="timeline-date">01.01.2007</div>
+                        <div class="timeline-title">Beitritte von Bulgarien und Rumänien</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-year="2013">
+                        <div class="timeline-date">01.07.2013</div>
+                        <div class="timeline-title">Beitritt von Kroatien</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块4: Meilensteine -->
+        <section class="section">
+            <h2 class="section-title">10 Meilensteine der Vertiefung</h2>
+            <div class="horizontal-timeline-wrapper">
+                <div class="horizontal-timeline">
+                    <div class="h-line"></div>
+                    <div class="h-node" style="left: 5%;" data-milestone="egks">
+                        <span class="h-node-label top">1952: EGKS</span>
+                    </div>
+                    <div class="h-node" style="left: 15%;" data-milestone="roemisch">
+                        <span class="h-node-label bottom">1958: Römische Verträge</span>
+                    </div>
+                    <div class="h-node" style="left: 25%;" data-milestone="fusionsvertrag">
+                        <span class="h-node-label top">1967: Fusionsvertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 35%;" data-milestone="eea">
+                        <span class="h-node-label bottom">1987: EEA</span>
+                    </div>
+                    <div class="h-node" style="left: 45%;" data-milestone="maastricht">
+                        <span class="h-node-label top">1993: Maastrichter Vertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 55%;" data-milestone="amsterdam">
+                        <span class="h-node-label bottom">1999: Amsterdamer Vertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 65%;" data-milestone="nizza">
+                        <span class="h-node-label top">2003: Nizza-Vertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 75%;" data-milestone="verfassung">
+                        <span class="h-node-label bottom">2005: EU-Verfassungsvertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 85%;" data-milestone="lissabon">
+                        <span class="h-node-label top">2009: Lissabon-Vertrag</span>
+                    </div>
+                    <div class="h-node" style="left: 95%;" data-milestone="brexit">
+                        <span class="h-node-label bottom">2021: Brexit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 参考资料区块 -->
+    <section class="sources-section">
+        <h2 class="sources-title">Quellen</h2>
+        <ul class="sources-list">
+            <li>Wu Jiang (Hrsg.): Einführung in die deutsche Außenpolitik.</li>
+            <li>Wikimedia Commons: Enlargement of the European Union, o. J.</li>
+        </ul>
+    </section>
+
+    <!-- 模态窗口 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Europäische Integration – Interaktive Übersicht</p>
+    </footer>
+
+    <script>
+        const organData = {
+            rat: {
+                title: "Rat der Europäischen Union",
+                content: `
+                    <p>Er besteht aus den Fachministern der Mitgliedstaaten (z. B. Außenminister, Finanzminister). Er beschließt über die von der Europäischen Kommission vorgelegten Rechtsakte (Verordnungen, Richtlinien).</p>
+                    <p>Der Vorsitz wechselt alle sechs Monate zwischen den Mitgliedstaaten (z. B. Zypern im ersten Halbjahr 2026).</p>
+                `
+            },
+            kommission: {
+                title: "Europäische Kommission",
+                content: `
+                    <p>Ihr Sitz ist Brüssel. Sie wacht über die Einhaltung der vertraglichen Pflichten der Mitgliedstaaten.</p>
+                    <p>Ihre Mitglieder (Kommissare) sind unabhängig von nationalen Interessen. Der Präsident wird von den Mitgliedstaaten benannt und vom Europäischen Parlament bestätigt. Die Amtszeit beträgt fünf Jahre; derzeit ist Ursula von der Leyen Kommissionspräsidentin.</p>
+                `
+            },
+            europarat: {
+                title: "Der Europäische Rat",
+                content: `
+                    <p>Er setzt sich aus den Staats- und Regierungschefs der Mitgliedstaaten sowie dem Kommissionspräsidenten zusammen. Er bestimmt die Grundsätze der Gemeinsamen Außen- und Sicherheitspolitik und trifft wichtige Personalentscheidungen (z. B. die Benennung des EU-Kommissionspräsidenten).</p>
+                    <p>Seit dem Inkrafttreten des Vertrags von Lissabon (2009) ist er ein eigenständiges Organ der EU.</p>
+                `
+            },
+            europarlament: {
+                title: "Das Europäische Parlament",
+                content: `
+                    <p>Sein Sitz ist Straßburg. Es wirkt an der Gesetzgebung mit, beteiligt sich an der Haushaltsaufstellung und muss der Ernennung des Kommissionspräsidenten zustimmen.</p>
+                    <p>Es wird seit 1979 alle fünf Jahre direkt gewählt; seine Befugnisse wurden im Laufe der Zeit schrittweise erweitert.</p>
+                `
+            },
+            eugh: {
+                title: "Der Europäische Gerichtshof",
+                content: `
+                    <p>Er hat seinen Sitz in Luxemburg. Er wacht über die einheitliche Auslegung und Anwendung des EU-Rechts, insbesondere der Gründungsverträge und der Rechtsvorschriften der EU-Organe.</p>
+                `
+            }
+        };
+
+        const expansionData = {
+            "1973": {
+                title: "1973: Erweiterung um Dänemark, Irland und Großbritannien",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\1973.png" alt="EU-Erweiterung 1973" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Januar 1973 traten Dänemark, Irland und Großbritannien der Europäischen Wirtschaftsgemeinschaft (EWG) bei. Dies war die erste Erweiterung der Gemeinschaft.</p>`
+            },
+            "1981": {
+                title: "1981: Beitritt von Griechenland",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\1981.png" alt="EU-Erweiterung 1981" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Januar 1981 trat Griechenland der EWG bei. Es war das erste Land aus Südosteuropa, das der Gemeinschaft beitrat.</p>`
+            },
+            "1986": {
+                title: "1986: Beitritte von Portugal und Spanien",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\1986.png" alt="EU-Erweiterung 1986" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Januar 1986 traten Portugal und Spanien der EWG bei. Dies markierte die Integration der letzten autoritären Regime Westeuropas in die Europäische Gemeinschaft.</p>`
+            },
+            "1995": {
+                title: "1995: Beitritte von Österreich, Schweden und Finnland",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\1995.png" alt="EU-Erweiterung 1995" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Januar 1995 traten Österreich, Schweden und Finnland der Europäischen Union bei. Dies war die erste Erweiterung nach der Gründung der EU im Jahr 1993.</p>`
+            },
+            "2004": {
+                title: "2004: Große Osterweiterung",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\2004.png" alt="EU-Erweiterung 2004" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Mai 2004 traten 10 neue Mitgliedstaaten aus Mittel- und Osteuropa bei: Estland, Lettland, Litauen, Malta, Polen, Slowenien, Slowakei, Tschechische Republik, Ungarn und Zypern. Dies war die größte Erweiterung in der Geschichte der EU.</p>`
+            },
+            "2007": {
+                title: "2007: Beitritte von Bulgarien und Rumänien",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\2007.png" alt="EU-Erweiterung 2007" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Januar 2007 traten Bulgarien und Rumänien der EU bei. Dies war die sechste Erweiterungsrunde der EU.</p>`
+            },
+            "2013": {
+                title: "2013: Beitritt von Kroatien",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo1\\2013.png" alt="EU-Erweiterung 2013" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Juli 2013 trat Kroatien der EU bei. Es war das erste Land aus dem ehemaligen Jugoslawien, das der EU beitrat.</p>`
+            }
+        };
+
+        const milestoneData = {
+            egks: {
+                title: "1952: EGKS gegründet",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1952.png" alt="EGKS Gründung" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Die Europäische Gemeinschaft für Kohle und Stahl (EGKS) war der erste Schritt zur europäischen Integration. Sie wurde am 23. Juli 1952 gegründet.</p>
+                <p>Sechs Gründungsmitglieder: Deutschland, Frankreich, Italien, Belgien, Niederlande und Luxemburg. Das Ziel war die gemeinsame Verwaltung der Kohle- und Stahlproduktion, um künftige Kriege zu verhindern.</p>`
+            },
+            roemisch: {
+                title: "1958: Römische Verträge",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1958.png" alt="Römische Verträge" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 25. März 1957 unterzeichneten die Gründungsmitglieder die Römischen Verträge, die die Grundlage für die Europäische Wirtschaftsgemeinschaft (EWG) und die Europäische Atomgemeinschaft (Euratom) legten.</p>
+                <p>Die Verträge traten am 1. Januar 1958 in Kraft. Das Ziel war die Schaffung eines gemeinsamen Marktes und der Atomenergiekooperation.</p>`
+            },
+            fusionsvertrag: {
+                title: "1967: Fusionsvertrag",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1967.png" alt="Fusionsvertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Am 1. Juli 1967 wurden die drei Europäischen Gemeinschaften (EGKS, EWG und Euratom) zu den Europäischen Gemeinschaften (EG) zusammengelegt.</p>
+                <p>Dies führte zu einer vereinfachten institutionalen Struktur mit einer einzigen Kommission und einem einzigen Rat.</p>`
+            },
+            eea: {
+                title: "1987: Einheitliche Europäische Akte (EEA)",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1987.png" alt="Einheitliche Europäische Akte" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Die Einheitliche Europäische Akte (EEA) wurde am 17. Februar 1986 unterzeichnet und trat am 1. Juli 1987 in Kraft.</p>
+                <p>Sie beschloss die Vollendung des Binnenmarktes bis 1993 und stärkte die Rolle des Europäischen Parlaments. Es war ein wichtiger Schritt zur weiteren Integration.</p>`
+            },
+            maastricht: {
+                title: "1993: Maastrichter Vertrag – Gründung der EU",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1993.png" alt="Maastrichter Vertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Der Vertrag von Maastricht wurde am 7. Februar 1992 unterzeichnet und trat am 1. November 1993 in Kraft. Er gründete die Europäische Union (EU) und schuf die Grundlage für die Wirtschafts- und Währungsunion.</p>
+                <p>Der Vertrag introduced das dreisäulige Modell der EU: Gemeinsame Wirtschaftspolitik, Gemeinsame Außen- und Sicherheitspolitik sowie Justiz- und Inneres. Er legte auch den Grundstein für den Euro.</p>`
+            },
+            amsterdam: {
+                title: "1999: Amsterdamer Vertrag",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\1999.png" alt="Amsterdamer Vertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Der Vertrag von Amsterdam wurde am 2. Oktober 1997 unterzeichnet und trat am 1. Mai 1999 in Kraft. Er reformierte die Institutionen der EU und verschob Kompetenzen nach Europa.</p>
+                <p>Der Vertrag stärkte die Außen- und Sicherheitspolitik, führte neue Regelungen zur Justizzusammenarbeit ein und bereitete die EU-Erweiterung vor.</p>`
+            },
+            nizza: {
+                title: "2003: Nizza-Vertrag",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\2003.png" alt="Nizza-Vertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Der Vertrag von Nizza wurde am 26. Februar 2001 unterzeichnet und trat am 1. Februar 2003 in Kraft. Er bereitete die EU für die große Osterweiterung vor.</p>
+                <p>Der Vertrag reformierte die Abstimmungsmechanismen im Rat, veränderte die Zusammensetzung der Kommission und stellte klar, dass die EU die Fähigkeit hat, neue Mitgliedstaaten aufzunehmen.</p>`
+            },
+            verfassung: {
+                title: "2005: EU-Verfassungsvertrag",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\2005.png" alt="EU-Verfassungsvertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Der Europäische Verfassungsvertrag wurde am 29. Oktober 2004 unterzeichnet, musste jedoch durch Volksabstimmungen in den Mitgliedstaaten ratifiziert werden.</p>
+                <p>Der Vertrag scheiterte 2005, als er in Referenden in Frankreich und den Niederlanden abgelehnt wurde. Er sollte die EU reformieren und vereinfachen, führte jedoch zu Kontroversen über die Rolle der EU.</p>`
+            },
+            lissabon: {
+                title: "2009: Lissabon-Vertrag",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\2009.png" alt="Lissabon-Vertrag" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Der Vertrag von Lissabon wurde am 13. Dezember 2007 unterzeichnet und trat am 1. Dezember 2009 in Kraft. Er reformierte die EU nach dem Scheitern des Verfassungsvertrags.</p>
+                <p>Der Vertrag verlieh der EU Rechtspersönlichkeit, stärkte die Rolle des Europäischen Parlaments und schuf den Präsidenten des Europäischen Rates. Er vereinfachte auch die Abstimmungsmechanismen.</p>`
+            },
+            brexit: {
+                title: "2021: Brexit – Großbritannien verlässt die EU",
+                content: `<img src="c:\\Users\\西林\\Pictures\\Photo 2\\2021.png" alt="Brexit" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                <p>Nach dem Referendum am 23. Juni 2016 verließ Großbritannien am 31. Januar 2020 die Europäische Union. Die Übergangsphase endete am 31. Dezember 2020.</p>
+                <p>Großbritannien war das erste Land, das die EU verließ. Der Brexit führte zu neuen Beziehungen zwischen der EU und dem Vereinigten Königreich, einschließlich eines Handelsabkommens.</p>`
+            }
+        };
+
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.querySelector('.modal-close');
+
+        // 打开模态窗口
+        function openModal(title, content) {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = content;
+            modal.style.display = 'flex';
+        }
+
+        // 关闭模态窗口
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // 机构卡片点击事件
+        document.querySelectorAll('.organ-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const organ = card.getAttribute('data-organ');
+                const data = organData[organ];
+                if (data) {
+                    openModal(data.title, data.content);
+                }
+            });
+        });
+
+        // 时间轴项目点击事件
+        document.querySelectorAll('.timeline-content').forEach(item => {
+            item.addEventListener('click', () => {
+                const year = item.getAttribute('data-year');
+                const data = expansionData[year];
+                if (data) {
+                    openModal(data.title, data.content);
+                }
+            });
+        });
+
+        // 水平时间轴节点点击事件
+        document.querySelectorAll('.h-node').forEach(node => {
+            node.addEventListener('click', () => {
+                const milestone = node.getAttribute('data-milestone');
+                const data = milestoneData[milestone];
+                if (data) {
+                    openModal(data.title, data.content);
+                }
+            });
+        });
+
+        // 关闭按钮点击事件
+        modalClose.addEventListener('click', closeModal);
+
+        // 点击模态窗口外部关闭
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
